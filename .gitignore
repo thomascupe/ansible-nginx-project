@@ -1,2 +1,6 @@
 *.pem
 *.key
+*.pem
+.vault_pass
+.retry
+__pycache__/

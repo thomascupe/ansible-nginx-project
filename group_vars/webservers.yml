@@ -1,0 +1,5 @@
+---
+nginx_package: nginx
+nginx_service: nginx
+webserver_port: 80
+webserver_message: "Deployed using Ansible Automation"

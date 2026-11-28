@@ -1,0 +1,8 @@
+---
+- name: Gather system information
+  ansible.builtin.debug:
+    msg: "Preparing {{ inventory_hostname }} for web server deployment"
+
+- name: Ensure Python is available
+  ansible.builtin.command: python3 --version
+  changed_when: false

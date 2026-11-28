@@ -1,20 +1,35 @@
 ---
-- name: Configure web server
+- name: Prepare web servers
   hosts: webservers
-  become: yes
+  become: true
+  gather_facts: true
+
+  roles:
+    - common
+
+- name: Deploy and configure Nginx
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  roles:
+    - nginx
 
   tasks:
-    - name: Update system packages
-      ansible.builtin.apt:
-        update_cache: yes
+    - name: Verify Nginx HTTP response
+      ansible.builtin.uri:
+        url: "http://127.0.0.1"
+        status_code: 200
+      register: nginx_response
+      retries: 5
+      delay: 3
+      until: nginx_response.status == 200
 
-    - name: Install Nginx
-      ansible.builtin.apt:
-        name: nginx
-        state: present
+    - name: Display deployment success
+      ansible.builtin.debug:
+        msg: "Nginx is successfully deployed on {{ inventory_hostname }}"
 
-    - name: Start and enable Nginx
-      ansible.builtin.service:
-        name: nginx
-        state: started
-        enabled: yes
+  post_tasks:
+    - name: Report deployment completion
+      ansible.builtin.debug:
+        msg: "Deployment completed successfully."
